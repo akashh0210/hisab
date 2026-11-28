@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hisaab · হিসাব</title>
+  <meta name="description" content="Hisaab: a spoken wage diary for daily-wage construction workers. Speak your day's work and payments; hear who owes you." />
+  <meta name="theme-color" content="#F2A900" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F2A900'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%231F2328'%3E%E0%A6%B9%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">হ</span>
+      <div>
+        <div class="brand-name">Hisaab <span class="brand-native">হিসাব · हिसाब</span></div>
+        <div class="brand-sub" data-ui="tagline">Spoken wage diary</div>
+      </div>
+    </div>
+    <div class="lang" role="radiogroup" aria-label="Language">
+      <button data-lang="bn" role="radio">বাংলা</button>
+      <button data-lang="hi" role="radio">हिंदी</button>
+      <button data-lang="en" role="radio">English</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Screens">
+    <a href="#home" data-tab="home" data-ui="tabHome">Home</a>
+    <a href="#ledger" data-tab="ledger" data-ui="tabLedger">Ledger</a>
+    <a href="#volunteer" data-tab="volunteer" data-ui="tabVolunteer">Volunteer</a>
+  </nav>
+
+  <main>
+    <!-- HOME: the whole product works from here by voice -->
+    <section id="home" class="screen">
+      <div class="status" id="status"></div>
+
+      <div class="owes card" id="owes" aria-live="polite"></div>
+
+      <div class="chat" id="chat" aria-live="polite"></div>
+
+      <div class="mic-wrap">
+        <div class="live" id="live" aria-live="assertive"></div>
+        <button class="mic" id="mic" aria-label="Hold to speak">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.59A6 6 0 0 0 18 11.5Z"/></svg>
+        </button>
+        <div class="mic-label" id="micLabel" data-ui="hold">Hold to speak</div>
+      </div>
+
+      <details class="tryout" id="tryout">
+        <summary data-ui="tryNoMic">Try without a mic</summary>
+        <p class="hint" data-ui="tryHint">Each sample runs through the same steps as a spoken note.</p>
+        <button class="demo-run" id="runDemo" data-ui="runDemo">Play a 40-second demo</button>
+        <div class="samples" id="samples"></div>
+        <form class="typebox" id="typeForm">
+          <input id="typeInput" autocomplete="off" placeholder="Bablu 2000 dilo" aria-label="Type a sentence to test" />
+          <button type="submit" data-ui="send">Send</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- LEDGER: one card per thekedar, every entry playable as the original voice -->
+    <section id="ledger" class="screen" hidden>
+      <div id="ledgerList"></div>
+    </section>
+
+    <!-- VOLUNTEER: read-only helper view for an NGO volunteer, in English -->
+    <section id="volunteer" class="screen" hidden>
+      <div class="card">
+        <h2>Worker details</h2>
+        <p class="hint">Filled in by a volunteer, only used on the complaint summary. Stays on this phone.</p>
+        <div class="grid2">
+          <label>Name <input id="workerName" autocomplete="off" /></label>
+          <label>Phone <input id="workerPhone" inputmode="tel" autocomplete="off" /></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dues and complaints</h2>
+        <div id="complaints"></div>
+      </div>
+
+      <div class="card" id="queueCard" hidden>
+        <h2>Voice notes waiting</h2>
+        <p class="hint">Recorded without internet. Play each one and type what it says, or connect to the internet with a transcription key set.</p>
+        <div id="queue"></div>
+      </div>
+
+      <div class="card">
+        <h2>All entries</h2>
+        <div class="table-wrap"><table id="entriesTable"></table></div>
+        <div class="actions">
+          <button id="exportCsv">Export CSV</button>
+          <button id="exportJson">Export backup</button>
+          <label class="filebtn">Import backup <input type="file" id="importJson" accept="application/json" /></label>
+          <button id="loadDemo">Load demo data</button>
+          <button id="resetAll" class="danger">Delete everything</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-ui="privacy">Your record stays on this phone. Nothing is sent without your yes.</footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="parser.js"></script>
+  <script src="ledger.js"></script>
+  <script src="i18n.js"></script>
+  <script src="storage.js"></script>
+  <script src="voice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

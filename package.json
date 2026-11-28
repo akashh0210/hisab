@@ -1,0 +1,13 @@
+{
+  "name": "hisaab",
+  "version": "1.0.0",
+  "description": "Hisaab: a voice-first wage diary for daily-wage construction workers in India",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/parser.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

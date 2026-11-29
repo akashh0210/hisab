@@ -21,3 +21,17 @@ Hisaab is a voice-first wage diary for Indian daily-wage construction workers. R
 ## Before committing
 - `npm test` passes.
 - `docker compose up --build`, open http://localhost:3000, run "Play a 40-second demo".
+- Commit small and often with clear messages. The deck is checked against this code, so only claim what exists.
+
+## Current status (29 Nov)
+Done and tested in headless Chrome: voice logging with read-back, corrections, payments, advances,
+similar-name check, dues, weekly summary, delete last, complaint summary at 14+ days unpaid, ledger with
+voice clips, volunteer view with CSV and backup, sample notes and a 40-second demo, optional Gemini and
+Sarvam endpoints. `docker compose up --build` has NOT yet been run on a real machine.
+
+## Next tasks, in order (submission closes 30 Nov, 11:59 pm IST)
+1. Run `npm test`, then `docker compose up --build`. Confirm http://localhost:3000 shows the app on a fresh clone. Fix anything that breaks.
+2. Test live voice in Chrome: log a workday in Bengali and in Hindi, correct it, log a payment, ask dues. Fix parser misses by adding words to `public/parser.js` plus a test.
+3. Make sure the repo is public on GitHub and the README lists every environment variable.
+4. Deploy a live link (optional bonus) on Render or Railway using the Dockerfile. It must be HTTPS, or the browser blocks the microphone.
+5. Only if time is left: small polish. Do not add big features. Cut features, never required items.

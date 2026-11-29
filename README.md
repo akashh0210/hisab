@@ -1,3 +1,5 @@
+[![docker-check](https://github.com/akashh0210/hisab/actions/workflows/docker-check.yml/badge.svg)](https://github.com/akashh0210/hisab/actions/workflows/docker-check.yml)
+
 # Hisaab · হিসাব · हिसाब
 
 **A spoken wage diary for daily-wage construction workers in India.**

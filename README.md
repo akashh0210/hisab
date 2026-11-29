@@ -46,6 +46,7 @@ Copy `.env.example` to `.env` and fill in any of:
 
 - `GEMINI_API_KEY` (and `GEMINI_MODEL`): smarter understanding of messy sentences.
 - `SARVAM_API_KEY`: Indian-language speech-to-text when the browser has none, and for offline voice notes.
+- `PORT`: port the server listens on (default `3000`).
 
 The app works fully without them; the home screen shows which extras are on.
 

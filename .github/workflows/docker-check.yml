@@ -1,0 +1,20 @@
+name: docker-check
+on: [push, workflow_dispatch]
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the app with no .env and no keys
+        run: docker compose up -d --build
+      - name: Main screen loads on port 3000
+        run: |
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 2; done
+          curl -sf http://localhost:3000/ | grep -q "<title>Hisaab"
+      - name: AI endpoint says key not set
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:3000/api/understand -d '{"text":"x"}')
+          test "$code" = "501"
+      - name: Container logs
+        if: always()
+        run: docker compose logs

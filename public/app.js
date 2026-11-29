@@ -69,7 +69,7 @@
     "Aaj Salt Lake-er site-e kaaj korlam, Bablu thekedar, 650 taka bolechhilo",
     "na, 600 chhilo",
     "haan",
-    "Bablu 2000 dilo",
+    "Bablu 400 dilo",
     "haan",
     "Kar kachhe koto pabo?",
   ];
